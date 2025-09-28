@@ -1,0 +1,10 @@
+import fetch from "node-fetch";
+
+async function convert(from, to, amount) {
+  const url = `https://api.exchangerate.host/convert?from=${from}&to=${to}&amount=${amount}`;
+  const res = await fetch(url);
+  const data = await res.json();
+  console.log(`${amount} ${from} = ${data.result} ${to}`);
+}
+
+convert("USD", "TRY", 100);
